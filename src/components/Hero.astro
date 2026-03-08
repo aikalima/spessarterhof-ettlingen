@@ -1,0 +1,60 @@
+---
+const {
+  headline = "Herzlich willkommen im Spessarter Hof",
+  subheadline = "Holzofen-Pizza, klassische italienische Küche und gemütliche Hotelzimmer mitten in Ettlingen-Spessart.",
+  image = "/images/hero.jpg",
+  imageAlt = "Holzofen-Pizza und gemütliche Atmosphäre im Spessarter Hof Ettlingen",
+  ctaPrimary = { label: "Tisch reservieren", href: "/kontakt" },
+  ctaSecondary = { label: "Zur Speisekarte", href: "/speisekarte" },
+} = Astro.props;
+---
+<section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+  <!-- Background image with overlay -->
+  <div class="absolute inset-0">
+    <img
+      src={image}
+      alt={imageAlt}
+      class="w-full h-full object-cover"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/50 to-black/70"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 text-white text-center px-4 max-w-3xl mx-auto">
+    <p class="text-[#D4A017] text-sm font-semibold uppercase tracking-widest mb-3">Pizzeria · Restaurant · Hotel · Ettlingen</p>
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-5" style="font-family:'Playfair Display',serif;">
+      {headline}
+    </h1>
+    <p class="text-lg sm:text-xl text-gray-200 mb-8 leading-relaxed max-w-2xl mx-auto">
+      {subheadline}
+    </p>
+
+    <!-- CTAs -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a
+        href={ctaPrimary.href}
+        class="bg-[#D4A017] hover:bg-[#b8870f] text-white font-semibold px-8 py-3.5 rounded-full text-base transition-colors shadow-lg"
+      >{ctaPrimary.label}</a>
+      <a
+        href={ctaSecondary.href}
+        class="border-2 border-white text-white hover:bg-white hover:text-[#2C2C2C] font-semibold px-8 py-3.5 rounded-full text-base transition-colors"
+      >{ctaSecondary.label}</a>
+    </div>
+
+    <!-- Trust signals -->
+    <div class="mt-10 flex flex-wrap justify-center gap-6 text-sm text-gray-300">
+      <span>🍕 Holzofen-Pizza</span>
+      <span>🌿 Frische Zutaten</span>
+      <span>🏨 Hotel & Übernachtung</span>
+      <span>🌳 Biergarten</span>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white opacity-60 animate-bounce">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </div>
+</section>

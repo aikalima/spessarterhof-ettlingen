@@ -1,0 +1,29 @@
+---
+const {
+  heading = "Tisch reservieren oder Essen bestellen",
+  subtext = "Rufen Sie uns einfach an oder besuchen Sie uns direkt in Ettlingen-Spessart. Wir freuen uns auf Sie!",
+  variant = "dark", // 'dark' | 'light'
+} = Astro.props;
+const isDark = variant === 'dark';
+---
+<section class={`py-16 px-4 ${ isDark ? 'bg-[#8B1A1A] text-white' : 'bg-[#FAF7F2] text-[#2C2C2C]' }`}>
+  <div class="max-w-3xl mx-auto text-center">
+    <h2 class="text-3xl sm:text-4xl font-bold mb-4" style="font-family:'Playfair Display',serif;">{heading}</h2>
+    <p class={`text-base sm:text-lg mb-8 leading-relaxed ${ isDark ? 'text-red-100' : 'text-gray-600' }`}>{subtext}</p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a
+        href="tel:+4972432498"
+        class="bg-[#D4A017] hover:bg-[#b8870f] text-white font-semibold px-8 py-3.5 rounded-full text-base transition-colors shadow-md"
+      >📞 +49 7243 2498</a>
+      <a
+        href="/kontakt"
+        class={`border-2 font-semibold px-8 py-3.5 rounded-full text-base transition-colors ${ isDark ? 'border-white text-white hover:bg-white hover:text-[#8B1A1A]' : 'border-[#8B1A1A] text-[#8B1A1A] hover:bg-[#8B1A1A] hover:text-white' }`}
+      >Kontakt & Anfahrt</a>
+    </div>
+
+    <p class={`mt-6 text-sm ${ isDark ? 'text-red-200' : 'text-gray-500' }`}>
+      Di–So: 11:30–14:00 & 17:30–22:00 Uhr &nbsp;·&nbsp; <span class="font-medium">Montag: Ruhetag</span>
+    </p>
+  </div>
+</section>

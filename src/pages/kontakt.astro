@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+
+const title = "Kontakt & Anfahrt | Spessarter Hof | Ettlingen";
+const description = "Besuchen Sie den Spessarter Hof in Ettlingen – Linienring 18, 76275 Ettlingen. Jetzt anrufen: 07243 / 2498. Öffnungszeiten, Anfahrt & Takeaway-Bestellung.";
+
+const hours = [
+  { day: "Montag", time: "Ruhetag", closed: true },
+  { day: "Dienstag", time: "Ruhetag", closed: true },
+  { day: "Mittwoch", time: "17:30 – 22:00 Uhr", closed: false },
+  { day: "Donnerstag", time: "17:30 – 22:00 Uhr", closed: false },
+  { day: "Freitag", time: "17:30 – 22:00 Uhr", closed: false },
+  { day: "Samstag", time: "11:30 – 14:30 & 17:30 – 22:00 Uhr", closed: false },
+  { day: "Sonntag", time: "11:30 – 14:30 & 17:30 – 22:00 Uhr", closed: false },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+
+  <main>
+    <!-- Page Hero -->
+    <section class="bg-[#8B1A1A] text-white py-16 px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-3">Kontakt & Anfahrt</h1>
+      <p class="text-lg text-[#D4A017] max-w-xl mx-auto">
+        Wir freuen uns auf Ihren Besuch im Spessarter Hof in Ettlingen.
+      </p>
+    </section>
+
+    <!-- Contact Info + Hours -->
+    <section class="bg-[#FAF7F2] py-14 px-4">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10">
+
+        <!-- Contact Details -->
+        <div>
+          <h2 class="text-2xl font-bold text-[#8B1A1A] mb-6">So erreichen Sie uns</h2>
+
+          <div class="space-y-5 text-[#2C2C2C]">
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-[#D4A017] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0L6.343 16.657a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <div>
+                <p class="font-semibold">Adresse</p>
+                <p>Linienring 18<br/>76275 Ettlingen / Spessart<br/>Deutschland</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-[#D4A017] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21L8.5 10.5s1 2 3 4 4 3 4 3l1.113-1.724a1 1 0 011.21-.502l4.493 1.498A1 1 0 0123 17.72V21a2 2 0 01-2 2C9.163 23 1 14.837 1 5a2 2 0 012-2z"/></svg>
+              <div>
+                <p class="font-semibold">Telefon</p>
+                <a href="tel:+4972432498" class="text-[#8B1A1A] font-bold text-lg hover:underline">07243 / 2498</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-[#D4A017] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <div>
+                <p class="font-semibold">E-Mail</p>
+                <a href="mailto:spessarterhof@web.de" class="text-[#8B1A1A] hover:underline">spessarterhof@web.de</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Takeaway CTA -->
+          <div class="mt-8 bg-[#8B1A1A] rounded-xl p-6 text-white">
+            <h3 class="text-xl font-bold mb-2">Bestellen & Abholen</h3>
+            <p class="text-sm text-white/80 mb-4">
+              Selbstverständlich können Sie unsere Spezialitäten auch telefonisch bestellen und abholen.
+            </p>
+            <a
+              href="tel:+4972432498"
+              class="inline-block bg-[#D4A017] hover:bg-yellow-600 text-white font-bold py-3 px-6 rounded-lg transition-colors"
+            >
+              Jetzt anrufen: 07243 / 2498
+            </a>
+          </div>
+        </div>
+
+        <!-- Opening Hours -->
+        <div>
+          <h2 class="text-2xl font-bold text-[#8B1A1A] mb-6">Öffnungszeiten</h2>
+          <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            {hours.map((h) => (
+              <div class={`flex justify-between items-center px-5 py-3 border-b last:border-b-0 border-gray-100 ${h.closed ? 'opacity-50' : ''}` }>
+                <span class="font-medium text-[#2C2C2C]">{h.day}</span>
+                <span class={`text-sm font-semibold ${h.closed ? 'text-gray-400 italic' : 'text-[#8B1A1A]'}`}>
+                  {h.time}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p class="text-xs text-gray-500 mt-3">* Sonderöffnungszeiten möglich – bitte bei Feiertagen vorab anrufen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Embed -->
+    <section class="bg-white py-10 px-4">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-2xl font-bold text-[#8B1A1A] mb-6 text-center">So kommen Sie zu uns</h2>
+        <div class="rounded-xl overflow-hidden shadow-md border border-gray-200 h-80 md:h-96">
+          <iframe
+            title="Anfahrt zum Spessarter Hof, Linienring 18, 76275 Ettlingen"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2614.5!2d8.40!3d48.92!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sLinienring+18%2C+76275+Ettlingen!5e0!3m2!1sde!2sde!4v1680000000000"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+        <p class="text-center text-sm text-gray-500 mt-3">
+          Spessarter Hof · Linienring 18 · 76275 Ettlingen ·
+          <a
+            href="https://www.google.com/maps/search/Linienring+18,+76275+Ettlingen"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#8B1A1A] hover:underline font-medium"
+          >Route in Google Maps öffnen</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Repeated CTA -->
+    <ContactCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>

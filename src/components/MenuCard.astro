@@ -1,0 +1,24 @@
+---
+const {
+  name,
+  description = "",
+  price,
+  category = "",
+  isVegetarian = false,
+  isSpicy = false,
+} = Astro.props;
+---
+<article class="flex justify-between items-start gap-4 py-4 border-b border-gray-200 last:border-0 hover:bg-[#FAF7F2] transition-colors rounded px-2 -mx-2">
+  <div class="flex-1 min-w-0">
+    <div class="flex items-center gap-2 flex-wrap">
+      <h3 class="font-semibold text-[#2C2C2C] text-base" style="font-family:'Playfair Display',serif;">{name}</h3>
+      {isVegetarian && <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">🌱 Vegetarisch</span>}
+      {isSpicy && <span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">🌶 Scharf</span>}
+    </div>
+    {description && <p class="text-sm text-gray-500 mt-0.5 leading-relaxed">{description}</p>}
+    {category && <p class="text-xs text-[#8B1A1A] mt-1 font-medium uppercase tracking-wide">{category}</p>}
+  </div>
+  {price && (
+    <div class="text-[#8B1A1A] font-bold text-base whitespace-nowrap">{price}</div>
+  )}
+</article>

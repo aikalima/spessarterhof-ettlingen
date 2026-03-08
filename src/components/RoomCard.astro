@@ -1,0 +1,43 @@
+---
+const {
+  name,
+  description = "",
+  price = "",
+  features = [],
+  image = "/images/room-placeholder.jpg",
+  imageAlt = "Hotelzimmer im Spessarter Hof Ettlingen",
+} = Astro.props;
+---
+<article class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow">
+  <div class="relative h-52 overflow-hidden">
+    <img
+      src={image}
+      alt={imageAlt}
+      class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+      loading="lazy"
+    />
+    {price && (
+      <div class="absolute top-4 right-4 bg-[#D4A017] text-white text-sm font-bold px-3 py-1 rounded-full shadow">
+        ab {price}
+      </div>
+    )}
+  </div>
+
+  <div class="p-6">
+    <h3 class="text-xl font-bold text-[#2C2C2C] mb-2" style="font-family:'Playfair Display',serif;">{name}</h3>
+    {description && <p class="text-sm text-gray-600 leading-relaxed mb-4">{description}</p>}
+
+    {features.length > 0 && (
+      <ul class="flex flex-wrap gap-2 mb-5">
+        {features.map((f: string) => (
+          <li class="text-xs bg-[#FAF7F2] text-[#8B1A1A] border border-[#8B1A1A]/20 px-2.5 py-1 rounded-full">{f}</li>
+        ))}
+      </ul>
+    )}
+
+    <a
+      href="/kontakt"
+      class="block text-center bg-[#8B1A1A] hover:bg-[#6d1414] text-white font-semibold px-5 py-2.5 rounded-full text-sm transition-colors"
+    >Zimmer anfragen</a>
+  </div>
+</article>

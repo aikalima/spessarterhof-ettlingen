@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import RoomCard from '../components/RoomCard.astro';
+
+const rooms = [
+  {
+    type: 'Einzelzimmer',
+    description: 'Komfortables Einzelzimmer in ruhiger, familiärer Umgebung – ideal für Geschäftsreisende oder Alleinreisende.',
+    price: '65 € / Nacht',
+    features: ['Dusche & WC', 'Ruhige Lage', 'Familiäre Atmosphäre'],
+    image: '/images/einzelzimmer.jpg',
+    alt: 'Einzelzimmer im Hotel Spessarter Hof Ettlingen mit Dusche und WC'
+  },
+  {
+    type: 'Doppelzimmer',
+    description: 'Großzügiges Doppelzimmer für zwei Personen – entspannen Sie in einer gemütlichen Umgebung im Herzen von Ettlingen/Spessart.',
+    price: '90 € / Nacht',
+    features: ['Dusche & WC', 'Ruhige Lage', 'Für 2 Personen'],
+    image: '/images/doppelzimmer.jpg',
+    alt: 'Doppelzimmer im Hotel Spessarter Hof Ettlingen mit Dusche und WC'
+  }
+];
+
+const seo = {
+  title: 'Hotelzimmer | Spessarter Hof | Ettlingen',
+  description: 'Übernachten Sie im Hotel Spessarter Hof Ettlingen. Einzelzimmer ab 65 €, Doppelzimmer ab 90 € – ruhige Lage, familiäre Atmosphäre. Jetzt anrufen!'
+};
+---
+
+<BaseLayout title={seo.title} description={seo.description}>
+  <Header />
+
+  <main>
+    <!-- Hero -->
+    <Hero
+      heading="Unsere Zimmer in Ettlingen"
+      subheading="Fühlen Sie sich wie zu Hause – in ruhiger, familiärer Umgebung im Spessarter Hof."
+      image="/images/hotel-ettlingen.jpg"
+      imageAlt="Hotel Spessarter Hof Ettlingen – komfortable Zimmer in ruhiger Lage"
+      ctaLabel="Jetzt anrufen & buchen"
+      ctaHref="tel:+4972432498"
+    />
+
+    <!-- Rooms Intro -->
+    <section class="bg-[#FAF7F2] py-14 px-4">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl font-bold text-[#8B1A1A] mb-4">Willkommen in Ihrem Zuhause auf Zeit</h2>
+        <p class="text-[#2C2C2C] text-lg leading-relaxed">
+          Jedes Zimmer im Spessarter Hof verfügt über Dusche und WC und bietet Ihnen eine ruhige,
+          familiäre Atmosphäre. Genießen Sie nach einem erholsamen Aufenthalt unser Restaurant mit
+          original italienischer Pizza aus dem Holzofen – direkt im Haus.
+        </p>
+      </div>
+    </section>
+
+    <!-- Room Types -->
+    <section class="bg-white py-14 px-4">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-2xl font-bold text-[#8B1A1A] text-center mb-10">Unsere Zimmerkategorien</h2>
+        <div class="grid gap-8 md:grid-cols-2">
+          {rooms.map(room => (
+            <RoomCard
+              type={room.type}
+              description={room.description}
+              price={room.price}
+              features={room.features}
+              image={room.image}
+              alt={room.alt}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Summary -->
+    <section class="bg-[#8B1A1A] py-12 px-4 text-white">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-2xl font-bold mb-6">Preisübersicht</h2>
+        <div class="grid grid-cols-2 gap-6 max-w-md mx-auto mb-8">
+          <div class="bg-white/10 rounded-xl py-6 px-4">
+            <p class="text-[#D4A017] font-semibold text-sm uppercase tracking-wide mb-1">Einzelzimmer</p>
+            <p class="text-3xl font-bold">65 €</p>
+            <p class="text-sm text-white/70 mt-1">pro Nacht</p>
+          </div>
+          <div class="bg-white/10 rounded-xl py-6 px-4">
+            <p class="text-[#D4A017] font-semibold text-sm uppercase tracking-wide mb-1">Doppelzimmer</p>
+            <p class="text-3xl font-bold">90 €</p>
+            <p class="text-sm text-white/70 mt-1">pro Nacht</p>
+          </div>
+        </div>
+        <p class="text-white/80 mb-2">Alle Zimmer mit Dusche & WC – ruhige Lage in Ettlingen/Spessart</p>
+        <p class="text-white/80">Adresse: Linienring 18, 76275 Ettlingen</p>
+      </div>
+    </section>
+
+    <!-- Booking CTA -->
+    <section class="bg-[#FAF7F2] py-14 px-4">
+      <div class="max-w-2xl mx-auto text-center">
+        <h2 class="text-2xl font-bold text-[#8B1A1A] mb-4">Zimmer reservieren</h2>
+        <p class="text-[#2C2C2C] mb-8">
+          Rufen Sie uns einfach an oder schreiben Sie uns eine E-Mail – wir freuen uns auf Ihren Besuch
+          und reservieren Ihr Zimmer im Spessarter Hof in Ettlingen.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="tel:+4972432498"
+            class="bg-[#8B1A1A] text-white font-bold py-3 px-8 rounded-lg hover:bg-[#6e1515] transition-colors text-lg"
+          >
+            📞 07243 / 2498 anrufen
+          </a>
+          <a
+            href="mailto:spessarterhof@web.de"
+            class="border-2 border-[#8B1A1A] text-[#8B1A1A] font-bold py-3 px-8 rounded-lg hover:bg-[#8B1A1A] hover:text-white transition-colors text-lg"
+          >
+            ✉ E-Mail senden
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <ContactCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>

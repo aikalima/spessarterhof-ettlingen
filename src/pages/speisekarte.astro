@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+
+const pageTitle = "Speisekarte – Pizza, Pasta & Mehr | Spessarter Hof Ettlingen";
+const pageDescription = "Entdecken Sie unsere Speisekarte: Original Holzofen-Pizza, hausgemachte Pasta, Fisch- & Fleischgerichte. Jetzt Tisch reservieren oder zum Abholen bestellen – Spessarter Hof Ettlingen.";
+
+const pizzas = [
+  { name: "Margherita", description: "Tomatensauce, Mozzarella – der Klassiker aus dem Holzofen", price: "" },
+  { name: "Quattro Stagioni", description: "Tomatensauce, Mozzarella, Schinken, Pilze, Artischocken, Oliven", price: "" },
+  { name: "Diavola", description: "Tomatensauce, Mozzarella, scharfe Salami, Peperoni", price: "" },
+  { name: "Prosciutto", description: "Tomatensauce, Mozzarella, Parmaschinken", price: "" },
+  { name: "Funghi", description: "Tomatensauce, Mozzarella, frische Champignons", price: "" },
+  { name: "Vegetariana", description: "Tomatensauce, Mozzarella, Grillgemüse der Saison", price: "" },
+];
+
+const pastas = [
+  { name: "Spaghetti Bolognese", description: "Klassische Fleischsauce nach Nonna's Rezept", price: "" },
+  { name: "Spaghetti Carbonara", description: "Pancetta, Ei, Pecorino, schwarzer Pfeffer", price: "" },
+  { name: "Penne Arrabbiata", description: "Tomatensauce, Knoblauch, Peperoncino – pikant & vegetarisch", price: "" },
+  { name: "Tagliatelle al Pesto", description: "Frisches Basilikum-Pesto, Pinienkerne, Parmesan", price: "" },
+  { name: "Rigatoni al Forno", description: "Überbackene Rigatoni mit Fleischsauce und Mozzarella", price: "" },
+  { name: "Tortellini in Brodo", description: "Handgemachte Tortellini in aromatischer Brühe", price: "" },
+];
+
+const fishMeat = [
+  { name: "Branzino alla Griglia", description: "Gegrillter Wolfsbarsch mit Kräutern, Zitrone und Gemüse", price: "" },
+  { name: "Gamberoni all'Aglio", description: "Riesengarnelen in Knoblauch-Olivenöl-Sauce", price: "" },
+  { name: "Scaloppine al Limone", description: "Zarte Kalbsschnitzel in Zitronen-Weißweinsauce", price: "" },
+  { name: "Pollo alla Parmigiana", description: "Überbackene Hähnchenbrust mit Tomatensauce und Mozzarella", price: "" },
+  { name: "Bistecca alla Fiorentina", description: "Florentiner T-Bone-Steak vom Holzkohlengrill", price: "" },
+  { name: "Saltimbocca alla Romana", description: "Kalbfleisch mit Salbei und Prosciutto, in Weißweinsauce", price: "" },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} ogImage="/images/pizza-holzofen.jpg">
+  <Header />
+
+  <main>
+    <!-- Menu Intro -->
+    <section class="bg-[#FAF7F2] pt-10 pb-8 px-4">
+      <div class="max-w-3xl mx-auto text-center">
+        <h1 class="text-3xl md:text-4xl font-bold text-[#8B1A1A] mb-4">Unsere Speisekarte</h1>
+        <p class="text-[#2C2C2C] text-lg leading-relaxed mb-3">
+          Frische und Qualität werden bei uns großgeschrieben. Für unsere Pizza und Pasta verwenden wir nur die besten Produkte – gekocht mit Liebe und hochwertigen Zutaten.
+        </p>
+        <p class="text-[#2C2C2C] leading-relaxed mb-3">
+          Das gilt für Fisch, Fleisch, Pasta, Vorspeisen, Hauptgerichte, Desserts und natürlich unsere Pizzen, die im Holzofen gebacken werden. Neben unserer festen Karte überraschen wir Sie ständig mit tagesaktuellen Speisen.
+        </p>
+        <p class="text-[#2C2C2C] leading-relaxed mb-6">
+          Selbstverständlich können Sie unsere Spezialitäten auch telefonisch bestellen und abholen.
+          <a href="tel:+4972432498" class="font-semibold text-[#8B1A1A] underline ml-1">07243 / 2498</a>
+        </p>
+        <a href="/kontakt" class="inline-block bg-[#8B1A1A] text-white font-semibold px-8 py-3 rounded hover:bg-[#6e1414] transition-colors">
+          Tisch reservieren
+        </a>
+      </div>
+    </section>
+
+    <!-- Pizza Section -->
+    <section class="py-12 px-4 bg-white" id="pizza">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="text-3xl">🍕</span>
+          <h2 class="text-2xl md:text-3xl font-bold text-[#8B1A1A]">Pizza aus dem Holzofen</h2>
+        </div>
+        <p class="text-[#2C2C2C] mb-8 ml-1">Original italienische Pizza – alle Pizzen werden mit Mozzarella belegt und im echten Holzofen gebacken.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {pizzas.map(item => (
+            <div class="border border-[#D4A017]/30 rounded-lg p-5 bg-[#FAF7F2] hover:shadow-md transition-shadow">
+              <h3 class="font-bold text-[#8B1A1A] text-lg mb-1">{item.name}</h3>
+              <p class="text-[#2C2C2C] text-sm leading-relaxed">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Pasta Section -->
+    <section class="py-12 px-4 bg-[#FAF7F2]" id="pasta">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="text-3xl">🍝</span>
+          <h2 class="text-2xl md:text-3xl font-bold text-[#8B1A1A]">Pasta & Vegetarische Spezialitäten</h2>
+        </div>
+        <p class="text-[#2C2C2C] mb-8 ml-1">Hausgemachte Pasta-Kreationen und vegetarische Gerichte – zubereitet mit frischen, hochwertigen Zutaten.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {pastas.map(item => (
+            <div class="border border-[#D4A017]/30 rounded-lg p-5 bg-white hover:shadow-md transition-shadow">
+              <h3 class="font-bold text-[#8B1A1A] text-lg mb-1">{item.name}</h3>
+              <p class="text-[#2C2C2C] text-sm leading-relaxed">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Fish & Meat Section -->
+    <section class="py-12 px-4 bg-white" id="fisch-fleisch">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="text-3xl">🐟</span>
+          <h2 class="text-2xl md:text-3xl font-bold text-[#8B1A1A]">Fisch- & Fleischgerichte</h2>
+        </div>
+        <p class="text-[#2C2C2C] mb-8 ml-1">Ausgewählte Fisch- und Fleischspezialitäten – frisch zubereitet mit mediterraner Leidenschaft.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {fishMeat.map(item => (
+            <div class="border border-[#D4A017]/30 rounded-lg p-5 bg-[#FAF7F2] hover:shadow-md transition-shadow">
+              <h3 class="font-bold text-[#8B1A1A] text-lg mb-1">{item.name}</h3>
+              <p class="text-[#2C2C2C] text-sm leading-relaxed">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Specials -->
+    <section class="py-12 px-4 bg-[#8B1A1A]" id="tagesangebote">
+      <div class="max-w-3xl mx-auto text-center">
+        <span class="text-4xl block mb-3">⭐</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Tagesaktuelle Spezialitäten</h2>
+        <p class="text-white/90 leading-relaxed mb-6">
+          Neben unserer festen Karte überraschen wir Sie ständig mit tagesaktuellen Speisen – saisonal, frisch und immer nach Enzos Herzrezept. Fragen Sie uns einfach nach dem Tagesangebot oder rufen Sie uns an!
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="tel:+4972432498" class="inline-block bg-[#D4A017] text-white font-semibold px-8 py-3 rounded hover:bg-[#b8880f] transition-colors">
+            Jetzt anrufen: 07243 / 2498
+          </a>
+          <a href="/kontakt" class="inline-block bg-white text-[#8B1A1A] font-semibold px-8 py-3 rounded hover:bg-[#FAF7F2] transition-colors">
+            Tisch reservieren
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opening Hours Reminder -->
+    <section class="py-10 px-4 bg-[#FAF7F2]">
+      <div class="max-w-2xl mx-auto text-center">
+        <h2 class="text-xl font-bold text-[#8B1A1A] mb-4">Öffnungszeiten</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[#2C2C2C]">
+          <div class="bg-white border border-[#D4A017]/30 rounded-lg p-4">
+            <p class="font-semibold">Mittwoch – Freitag</p>
+            <p class="text-sm">17:30 – 22:00 Uhr</p>
+          </div>
+          <div class="bg-white border border-[#D4A017]/30 rounded-lg p-4">
+            <p class="font-semibold">Samstag – Sonntag</p>
+            <p class="text-sm">11:30 – 14:30 Uhr</p>
+            <p class="text-sm">17:30 – 22:00 Uhr</p>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-[#2C2C2C]/70">Montag & Dienstag: Ruhetag</p>
+      </div>
+    </section>
+
+    <ContactCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>

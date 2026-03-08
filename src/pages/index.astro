@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+
+const highlights = [
+  {
+    icon: '🍕',
+    title: 'Holzofen-Pizza',
+    desc: 'Original italienische Pizza aus dem Holzofen – jede Pizza mit echtem Mozzarella belegt.'
+  },
+  {
+    icon: '🍝',
+    title: 'Pasta & Spezialitäten',
+    desc: 'Frische Pasta, vegetarische Spezialitäten, Fisch- und Fleischgerichte – gekocht mit Liebe.'
+  },
+  {
+    icon: '🌿',
+    title: 'Biergarten & Natur',
+    desc: 'Genießen Sie den Blick in die Natur – entspannen Sie im gemütlichen Biergarten.'
+  },
+  {
+    icon: '🏨',
+    title: 'Hotel & Übernachtung',
+    desc: 'Ruhige Zimmer mit Dusche/WC ab 65 €/Nacht. Fühlen Sie sich wie zu Hause.'
+  },
+  {
+    icon: '📦',
+    title: 'Bestellen & Abholen',
+    desc: 'Telefonisch bestellen und bequem abholen – rufen Sie uns einfach an.'
+  },
+  {
+    icon: '👨‍🍳',
+    title: 'Enzo & sein Team',
+    desc: 'In gemütlicher Atmosphäre heißen Enzo und sein Team Sie herzlich willkommen.'
+  }
+];
+
+const hours = [
+  { day: 'Montag – Dienstag', time: 'Ruhetag (geschlossen)' },
+  { day: 'Mittwoch – Freitag', time: '17:30 – 22:00 Uhr' },
+  { day: 'Samstag – Sonntag', time: '11:30 – 14:30 & 17:30 – 22:00 Uhr' },
+];
+---
+
+<BaseLayout
+  title="Spessarter Hof – Restaurant, Pizzeria & Hotel in Ettlingen"
+  description="Holzofen-Pizza, Pasta & italienische Küche im Spessarter Hof Ettlingen. Gemütliches Restaurant, Biergarten & Hotel. Jetzt Tisch reservieren oder bestellen: 07243 2498."
+>
+  <Header />
+  <main>
+
+    <!-- HERO -->
+    <Hero
+      heading="Willkommen im Spessarter Hof"
+      subheading="Hotel · Restaurant · Pizzeria · Biergarten in Ettlingen"
+      description="Original italienische Holzofen-Pizza, frische Pasta und herzliche Gastfreundschaft – mitten in der Natur. Enzo und sein Team freuen sich auf Sie."
+      ctaLabel="Tisch reservieren / Bestellen"
+      ctaHref="/kontakt"
+      secondaryLabel="Speisekarte ansehen"
+      secondaryHref="/speisekarte"
+      image="/images/hero.jpg"
+      imageAlt="Holzofen-Pizza und gemütliche Atmosphäre im Spessarter Hof Ettlingen"
+    />
+
+    <!-- NOTICE BANNER -->
+    <div class="bg-[#8B1A1A] text-white text-center py-3 px-4 text-sm font-semibold tracking-wide">
+      ⚠️ Mittwoch 07.01.2026 – Geschlossen!
+    </div>
+
+    <!-- ABOUT -->
+    <section class="bg-[#FAF7F2] py-16 px-4">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl font-bold text-[#8B1A1A] mb-4">Unser Restaurant</h2>
+        <p class="text-[#2C2C2C] text-lg leading-relaxed mb-4">
+          In gemütlicher Atmosphäre – mit Freunden bei Freunden – heißt Sie der <strong>Spessarter Hof</strong> willkommen.
+          Nehmen Sie Platz, genießen Sie das Ankommen und schalten Sie ab mit einem Blick in die Natur.
+        </p>
+        <p class="text-[#2C2C2C] text-lg leading-relaxed mb-6">
+          Frische und Qualität werden bei uns großgeschrieben. Für Pizza und Pasta verwenden wir nur die besten Produkte.
+          Neben unserer festen Karte überraschen wir ständig mit tagesaktuellen Spezialitäten.
+        </p>
+        <a
+          href="/speisekarte"
+          class="inline-block bg-[#D4A017] text-white font-bold py-3 px-8 rounded-lg hover:bg-[#b8891a] transition-colors"
+        >
+          Zur Speisekarte
+        </a>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="bg-white py-16 px-4">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-3xl font-bold text-[#8B1A1A] text-center mb-10">Was uns auszeichnet</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {highlights.map(h => (
+            <div class="bg-[#FAF7F2] rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+              <div class="text-4xl mb-3">{h.icon}</div>
+              <h3 class="text-xl font-bold text-[#2C2C2C] mb-2">{h.title}</h3>
+              <p class="text-[#2C2C2C] text-sm leading-relaxed">{h.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- HOURS -->
+    <section class="bg-[#8B1A1A] py-16 px-4">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl font-bold text-white mb-8">Öffnungszeiten</h2>
+        <div class="space-y-4 mb-8">
+          {hours.map(h => (
+            <div class="flex flex-col sm:flex-row justify-between items-center bg-white/10 rounded-lg px-6 py-4 text-white">
+              <span class="font-semibold text-[#D4A017]">{h.day}</span>
+              <span class="text-white mt-1 sm:mt-0">{h.time}</span>
+            </div>
+          ))}
+        </div>
+        <p class="text-white/80 text-sm mb-6">
+          Telefonische Bestellungen zum Abholen jederzeit während der Öffnungszeiten möglich.
+        </p>
+        <a
+          href="tel:+4972432498"
+          class="inline-block bg-[#D4A017] text-white font-bold py-3 px-8 rounded-lg hover:bg-[#b8891a] transition-colors text-lg"
+        >
+          📞 Jetzt anrufen: 07243 / 2498
+        </a>
+      </div>
+    </section>
+
+    <!-- HOTEL TEASER -->
+    <section class="bg-[#FAF7F2] py-16 px-4">
+      <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8">
+        <div class="flex-1 text-center md:text-left">
+          <h2 class="text-3xl font-bold text-[#8B1A1A] mb-4">Übernachten im Spessarter Hof</h2>
+          <p class="text-[#2C2C2C] leading-relaxed mb-4">
+            Fühlen Sie sich wie zu Hause – in einer ruhigen, familiären Umgebung in Ettlingen/Spessart.
+            Alle Zimmer mit Dusche und WC, umgeben von Natur und Erholung.
+          </p>
+          <ul class="text-[#2C2C2C] space-y-2 mb-6">
+            <li>🛏️ <strong>Einzelzimmer</strong> ab 65 € / Nacht</li>
+            <li>🛏️🛏️ <strong>Doppelzimmer</strong> ab 90 € / Nacht</li>
+          </ul>
+          <a
+            href="/zimmer"
+            class="inline-block border-2 border-[#8B1A1A] text-[#8B1A1A] font-bold py-3 px-8 rounded-lg hover:bg-[#8B1A1A] hover:text-white transition-colors"
+          >
+            Zimmer ansehen
+          </a>
+        </div>
+        <div class="flex-1 flex justify-center">
+          <div class="bg-[#8B1A1A] text-white rounded-2xl p-8 text-center shadow-lg max-w-xs">
+            <div class="text-5xl mb-4">🏨</div>
+            <p class="text-[#D4A017] font-bold text-lg mb-2">Ruhige Lage</p>
+            <p class="text-white/90 text-sm">Linienring 18, 76275 Ettlingen/Spessart – direkt inmitten der Natur.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <ContactCTA />
+
+  </main>
+  <Footer />
+</BaseLayout>
